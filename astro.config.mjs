@@ -17,8 +17,11 @@ const site = pages
 const seerRoute = {
   name: "seer-route",
   hooks: {
-    "astro:config:setup": ({ injectRoute }) => {
+    "astro:config:setup": ({ command, injectRoute, updateConfig }) => {
       injectRoute({ pattern: "/api/seer", entrypoint: "./src/server/seer.ts", prerender: false });
+      // Every picture is made at build time, but Astro would still publish its resizer at
+      // /_image, where anyone could keep the function busy. The dev server does need it.
+      if (command === "build") updateConfig({ image: { endpoint: { entrypoint: "./src/server/no-images.ts" } } });
     },
   },
 };
@@ -27,7 +30,8 @@ export default defineConfig({
   site,
   base: pages ? "/HollowKnight" : undefined,
   output: "static",
-  adapter: pages ? undefined : vercel(),
+  // The Seer gives up on Gemini after 18 seconds; nothing here may run much longer.
+  adapter: pages ? undefined : vercel({ maxDuration: 30 }),
   integrations: pages ? [] : [seerRoute],
   compressHTML: true,
   devToolbar: { enabled: false },

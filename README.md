@@ -98,7 +98,7 @@
 | `scripts/sfx.mjs` | **ElevenLabs** Sound Generation | 호버·선택·메뉴·책장·바늘·입장·예언자·소울 효과음과 22초 동굴 앰비언스 생성 → FFmpeg로 라우드니스 정규화, 앰비언스는 끝을 앞에 크로스페이드해 끊김 없는 루프 |
 | `scripts/og.mjs` | sharp | 소셜 카드(1200×630)와 기사 가면 아이콘(SVG → PNG) |
 | `scripts/shots.mjs` | puppeteer-core | 이 README의 스크린샷 — 방문자처럼 게이트를 통과해 촬영 |
-| `src/pages/api/seer.ts` | **Gemini 3.5 Flash Lite** | 예언자 엔드포인트(Vercel Function). 키는 서버에만, Origin 검사 · IP당 레이트 리밋 · 18초 타임아웃 · 키가 없으면 페이지가 정중히 "잠들어 있다"고 안내 |
+| `src/server/seer.ts` | **Gemini 3.5 Flash Lite** | 예언자 엔드포인트(Vercel Function). 키는 서버에만. 이 페이지가 보낸 질문 하나(300자)만 받고, 한 사람당 10분에 10번 · 하루 30번, 모두 합쳐 하루 300번까지 답함(`guard.ts`) · 답은 600자까지 · 18초 타임아웃 · 키가 없으면 페이지가 정중히 "잠들어 있다"고 안내 |
 
 ---
 
@@ -106,9 +106,10 @@
 
 ```
 src/
-├─ pages/
-│  ├─ index.astro          # 섹션 조립
-│  └─ api/seer.ts          # Gemini 예언자 (on-demand, 나머지는 전부 정적)
+├─ pages/index.astro       # 섹션 조립
+├─ server/
+│  ├─ seer.ts              # Gemini 예언자 (on-demand, 나머지는 전부 정적)
+│  └─ guard.ts             # 누가 · 무엇을 · 얼마나 물을 수 있나 (seer.test.ts 가 확인)
 ├─ components/             # Gate · Hud · Menu · Hero · Prologue · Journal · Expansions
 │                          # Journeys · Silksong · Soundtrack · Seer · Purchase · Footer
 ├─ scripts/
@@ -146,6 +147,7 @@ npm run dev                  # http://localhost:4321
 | `npm run build` | `.vercel/output` 생성 (정적 페이지 + 예언자 함수) |
 | `npm run preview` | 빌드 결과를 정적으로 띄워 보기(예언자 API 제외) |
 | `npm run check` | 타입 검사 |
+| `npm test` | 예언자가 남의 요청·이상한 요청·지나친 요청을 돌려보내는지 확인 (Node 22.18 이상, Gemini를 부르지 않음) |
 | `npm run assets` → `npm run assets:upscale` | 레거시 원본에서 영상·이미지 재생성 (순서 중요: images가 업스케일본을 덮어씀) |
 | `npm run assets:sfx` | ElevenLabs로 효과음 재생성 (`ELEVENLABS_API_KEY`) |
 | `npm run shots` | README 스크린샷 재촬영 (빌드를 4401 포트로 서빙한 상태에서) |
@@ -160,6 +162,8 @@ npm run dev                  # http://localhost:4321
 | **Vercel** | `npm run build` | 정적 페이지 + `/api/seer` 함수. 환경 변수 `GEMINI_API_KEY`를 넣으면 예언자가 깨어남. `vercel.json`이 미디어 캐시·보안 헤더 설정 |
 
 모든 `public/` 경로는 `withBase()`(`src/lib/paths.ts`)를 거치므로 어느 쪽에서든 깨지지 않습니다.
+
+> **예언자의 키는 요금이 나갑니다.** 위의 횟수 제한은 서버 인스턴스의 메모리에 있어서 남용을 늦출 뿐, 인스턴스가 새로 뜨면 다시 셉니다. 요금을 확실히 막는 것은 키 쪽입니다 — 이 사이트만 쓰는 키를 따로 만들고, 그 키가 속한 Google 프로젝트에서 하루 요청 할당량을 낮춰 두세요.
 
 ---
 
