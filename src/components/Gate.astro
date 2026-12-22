@@ -5,7 +5,7 @@ import menuTop from "../assets/ornament/menu-top.png";
 import menuBottom from "../assets/ornament/menu-bottom.png";
 ---
 
-<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" data-gate>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-about" data-gate>
   <div class="gate__inner">
     <SoulVessel id="gate" class="gate__vessel" />
     <p class="gate__status eyebrow" data-gate-status>
@@ -14,7 +14,8 @@ import menuBottom from "../assets/ornament/menu-bottom.png";
 
     <div class="gate__menu" data-gate-menu>
       <Image src={menuTop} alt="" class="gate__orn" width={320} densities={[1, 2]} loading="eager" fetchpriority="high" />
-      <h1 id="gate-title" class="gate__title">신성둥지로 들어서겠습니까?</h1>
+      <p id="gate-title" class="gate__title">신성둥지로 들어서겠습니까?</p>
+      <p id="gate-about" class="gate__hint">게임 「할로우 나이트」의 비공식 팬 페이지입니다</p>
       <div class="gate__choices">
         <button class="hk-btn" type="button" data-gate-enter="sound">소리와 함께 입장</button>
         <button class="hk-btn" type="button" data-gate-enter="silent">조용히 입장</button>
@@ -32,6 +33,7 @@ import menuBottom from "../assets/ornament/menu-bottom.png";
     z-index: 120;
     display: grid;
     place-items: center;
+    overflow: auto;
     background:
       radial-gradient(60% 50% at 50% 46%, rgb(40 54 92 / 0.35), transparent 70%),
       var(--ink-0);
@@ -90,4 +92,21 @@ import menuBottom from "../assets/ornament/menu-bottom.png";
     color: var(--pale-4);
   }
 
+  /* A phone on its side: both doors have to stay on screen. */
+  @media (max-height: 520px) {
+    .gate__inner {
+      gap: 8px;
+      padding-block: 12px;
+    }
+    .gate__inner :global(.gate__vessel) {
+      width: 56px;
+    }
+    .gate__menu {
+      gap: 8px;
+      margin-top: 0;
+    }
+    .gate__orn {
+      display: none;
+    }
+  }
 </style>

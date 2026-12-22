@@ -2,16 +2,16 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 import vercel from "@astrojs/vercel";
 
+// The page's one home address, with a trailing slash. Both deployments below name it in
+// canonical, share links and the sitemap, so the two copies don't compete in search.
+// To make Vercel the home, put its address here — this line is all there is to change.
+const HOME = "https://tjsrjs8282.github.io/HollowKnight/";
+
 // Two deploy targets from one codebase:
 // - default (Vercel): static page + the Seer as an on-demand function at /api/seer
 // - DEPLOY_TARGET=pages: plain static files under /HollowKnight for GitHub Pages,
 //   where the Seer falls back to its built-in answers
 const pages = process.env.DEPLOY_TARGET === "pages";
-
-const site = pages
-  ? "https://tjsrjs8282.github.io"
-  : (process.env.SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:4321"));
 
 /** @type {import("astro").AstroIntegration} */
 const seerRoute = {
@@ -27,7 +27,7 @@ const seerRoute = {
 };
 
 export default defineConfig({
-  site,
+  site: HOME,
   base: pages ? "/HollowKnight" : undefined,
   output: "static",
   // The Seer gives up on Gemini after 18 seconds; nothing here may run much longer.
