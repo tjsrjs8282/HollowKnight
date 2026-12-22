@@ -89,6 +89,8 @@ export default defineConfig({
       styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
     },
   },
+  // There is no Markdown here; left on, its highlighter makes every build warn about the policy.
+  markdown: { syntaxHighlight: false },
 
   vite: {
     // Whether /api/seer exists in this build (false on GitHub Pages).
