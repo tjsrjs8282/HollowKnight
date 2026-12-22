@@ -72,6 +72,24 @@ export default defineConfig({
     responsiveStyles: false,
   },
 
+  // What the page may load and run, as a <meta> because GitHub Pages sends no headers of
+  // ours. The build adds a hash for each of our scripts, so code slipped in from outside
+  // doesn't run. A new outside address has to be added here; `astro dev` ignores all this.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:", // the film grain in global.css
+        "frame-src https://www.youtube-nocookie.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+      // style="--accent:…" is set all over the markup.
+      styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
+    },
+  },
+
   vite: {
     // Whether /api/seer exists in this build (false on GitHub Pages).
     define: { __SEER_ONLINE__: JSON.stringify(!pages) },
