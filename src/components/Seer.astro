@@ -52,7 +52,7 @@ import dividerBottom from "../assets/ornament/divider-bottom.png";
       {
         SEER_SUGGESTIONS.map((q) => (
           <li>
-            <button class="seer__chip" type="button" data-seer-suggest>
+            <button class="seer__chip hit" type="button" data-seer-suggest>
               {q}
             </button>
           </li>
@@ -228,6 +228,15 @@ import dividerBottom from "../assets/ornament/divider-bottom.png";
   @media (max-width: 560px) {
     .seer__form {
       flex-direction: column;
+    }
+    /* A full-width button leaves no room beside it: its pointers move inside. */
+    .seer__ask::before {
+      right: auto;
+      left: 10px;
+    }
+    .seer__ask::after {
+      left: auto;
+      right: 10px;
     }
   }
 </style>

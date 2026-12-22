@@ -51,14 +51,14 @@ const playlist = TRACKS.map((t, i) => ({ id: t.id, title: t.title, album: t.albu
       </ol>
 
       <div class="ost__controls" data-reveal>
-        <button class="ost__btn" type="button" data-ost-prev aria-label="이전 곡">
+        <button class="ost__btn hit" type="button" data-ost-prev aria-label="이전 곡">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"></path></svg>
         </button>
         <button class="ost__btn ost__btn--main" type="button" data-ost-toggle aria-label="재생">
           <svg class="ost__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"></path></svg>
           <svg class="ost__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"></path></svg>
         </button>
-        <button class="ost__btn" type="button" data-ost-next aria-label="다음 곡">
+        <button class="ost__btn hit" type="button" data-ost-next aria-label="다음 곡">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"></path></svg>
         </button>
         <div class="ost__progress">
@@ -317,8 +317,9 @@ const playlist = TRACKS.map((t, i) => ({ id: t.id, title: t.title, album: t.albu
     --p: 0%;
     flex: 1;
     min-width: 0;
-    height: 18px;
-    margin: 0;
+    /* the line stays where it was; the area around it can be dragged too */
+    height: 44px;
+    margin: -13px 0;
     background: transparent;
     appearance: none;
     cursor: pointer;

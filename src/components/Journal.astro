@@ -67,7 +67,7 @@ const bugs = critters.map((c) => ({ ...c, img: critterImages[`../assets/critters
       <div class="journal__stage" data-reveal>
         {
           CHARACTERS.map((c, i) => (
-            <article
+            <div
               class="journal__panel"
               role="tabpanel"
               id={`panel-${c.id}`}
@@ -107,7 +107,7 @@ const bugs = critters.map((c) => ({ ...c, img: critterImages[`../assets/critters
                   ))}
                 </div>
               </div>
-            </article>
+            </div>
           ))
         }
       </div>

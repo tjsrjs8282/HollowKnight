@@ -64,11 +64,14 @@ import { SOCIAL } from "../data/stores";
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 26px;
-    margin: 0;
+    gap: 0 26px;
+    margin: -10px 0;
     padding: 0;
   }
   .footer__links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font-size: var(--fs-small);
     color: var(--pale-3);
     transition: color 0.3s;

@@ -100,6 +100,25 @@ const TABS = [
     font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
     color: var(--pale-4);
   }
+  /* Side by side on a phone, the names leave no room outside for the pointers. */
+  @media (max-width: 560px) {
+    .purchase__tabs {
+      gap: 0;
+    }
+    .purchase__tab {
+      --pointer: 20px;
+      padding-inline: 23px;
+      letter-spacing: 0.1em;
+    }
+    .purchase__tab::before {
+      right: auto;
+      left: 0;
+    }
+    .purchase__tab::after {
+      left: auto;
+      right: 0;
+    }
+  }
   .stores {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
